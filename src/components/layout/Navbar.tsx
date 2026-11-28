@@ -69,14 +69,14 @@ export default function Navbar() {
         isScrolled ? "shadow-md" : ""
       }`}
     >
-      <div className="container-custom flex h-16 w-full min-w-0 items-center justify-between py-1">
+      <div className="container-custom flex items-center justify-between py-1">
         <Link href="/" className="relative z-20 shrink-0">
           <Image
             src="/logo/logo.png"
             alt="Cherries Insurance"
             width={210}
             height={56}
-            className="h-14 w-[210px] object-contain"
+            
           />
         </Link>
 
