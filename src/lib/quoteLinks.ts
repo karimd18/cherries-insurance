@@ -4,8 +4,8 @@ const BINDER_LABS_BASE =
   "https://www.binderlabs.co/apply/cherries-insurance-agency-llc-1788889158234";
 
 export const QUOTE_LINKS = {
-  home: `${BINDER_LABS_BASE}/homeowner-insurance-application`,
-  auto: `${BINDER_LABS_BASE}/auto-insurance-application`,
+  home: "/quote/start",
+  auto: "/quote/start",
   renters: `${BINDER_LABS_BASE}/renters-insurance-application`,
   landlord: `${BINDER_LABS_BASE}/landlord-insurance-application`,
   condo: `${BINDER_LABS_BASE}/condo-insurance-application`,

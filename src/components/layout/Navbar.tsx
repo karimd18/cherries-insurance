@@ -44,6 +44,7 @@ export default function Navbar() {
   const navLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
+    { href: "/client-center", label: "Client Portal" },
     { href: "/contact", label: "Contact Us" },
   ];
   const insuranceLinks = [
@@ -57,9 +58,9 @@ export default function Navbar() {
   ];
   const isActive = (href: string) => pathname === href;
 
-  // split Contact Us out
-  const mainLinks = navLinks.filter((l) => l.label !== "Contact Us");
-  const contactLink = navLinks.find((l) => l.label === "Contact Us")!;
+  // Place the Insurance dropdown between About Us and Client Portal.
+  const mainLinks = navLinks.slice(0, 2);
+  const serviceLinks = navLinks.slice(2);
 
   return (
     <nav
@@ -68,13 +69,14 @@ export default function Navbar() {
         isScrolled ? "shadow-md" : ""
       }`}
     >
-      <div className="container-custom flex items-center justify-between py-1">
-        <Link href="/" className="relative z-20">
+      <div className="container-custom flex h-16 w-full min-w-0 items-center justify-between py-1">
+        <Link href="/" className="relative z-20 shrink-0">
           <Image
             src="/logo/logo.png"
             alt="Cherries Insurance"
             width={210}
             height={56}
+            className="h-14 w-[210px] object-contain"
           />
         </Link>
 
@@ -128,16 +130,19 @@ export default function Navbar() {
             )}
           </div>
 
+          {serviceLinks.map(({ href, label }) => (
           <Link
-            href={contactLink.href}
+            key={href}
+            href={href}
             className={`font-medium transition-colors ${
-              isActive(contactLink.href)
+              isActive(href)
                 ? "text-primary-600"
                 : "hover:text-primary-600 text-neutral-800"
             }`}
           >
-            {contactLink.label}
+            {label}
           </Link>
+          ))}
 
           <Link href="/quote" className="btn btn-primary ml-4">
             Get a Quote
@@ -208,16 +213,19 @@ export default function Navbar() {
               )}
             </div>
 
+            {serviceLinks.map(({ href, label }) => (
             <Link
-              href={contactLink.href}
+              key={href}
+              href={href}
               className={`py-2 font-medium transition-colors ${
-                isActive(contactLink.href)
+                isActive(href)
                   ? "text-primary-600"
                   : "text-neutral-800 hover:text-primary-600"
               }`}
             >
-              {contactLink.label}
+              {label}
             </Link>
+            ))}
 
             <Link
               href="/quote"
