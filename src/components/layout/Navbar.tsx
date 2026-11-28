@@ -65,7 +65,7 @@ export default function Navbar() {
   return (
     <nav
       ref={navRef}
-      className={`fixed top-0 w-full z-50 bg-white transition-shadow duration-300 ${
+      className={`sticky top-0 w-full z-50 bg-white transition-shadow duration-300 ${
         isScrolled ? "shadow-md" : ""
       }`}
     >
